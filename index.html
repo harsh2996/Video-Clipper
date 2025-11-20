@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anime Clip AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .subtitle-container {
+        position: absolute;
+        bottom: 10%;
+        left: 50%;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-align: center;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        padding: 0.5rem 1rem;
+        width: 90%;
+        pointer-events: none; /* So it doesn't block video controls */
+        line-height: 1.2;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(-50%) translate(0, 0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-50%) translate(-2px, 0); }
+        20%, 40%, 60%, 80% { transform: translateX(-50%) translate(2px, 0); }
+      }
+
+      @keyframes zoom-in {
+        from { transform: translateX(-50%) scale(0.8); opacity: 0; }
+        to { transform: translateX(-50%) scale(1); opacity: 1; }
+      }
+
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes rise-up {
+          from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+          to { transform: translateX(-50%) translateY(0); opacity: 1; }
+      }
+
+      .animation-none { transform: translateX(-50%); }
+      .animation-shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; transform: translateX(-50%); }
+      .animation-zoom-in { animation: zoom-in 0.3s ease-out both; transform: translateX(-50%); }
+      .animation-fade-in { animation: fade-in 0.5s ease-in both; transform: translateX(-50%); }
+      .animation-rise-up { animation: rise-up 0.4s ease-out both; transform: translateX(-50%); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0",
+    "@ffmpeg/ffmpeg": "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/+esm",
+    "@ffmpeg/util": "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/+esm"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

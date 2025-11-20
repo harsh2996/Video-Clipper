@@ -1,0 +1,7 @@
+{
+  "name": "Anime Clip AI",
+  "description": "An AI-powered app to automatically generate shareable short clips from anime videos. It uses AI to detect key moments, suggests edits, and provides an audio transcription tool.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
